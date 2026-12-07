@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Plataforma Inclusiva de Desarrollo Profesional</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <!-- Enlace de salto accesible -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Región viva para lectores de pantalla y retroalimentación del estado del sistema -->
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Contenedor principal centrado tipo móvil (390px) adaptable a escritorio -->
+  <div class="app-shell">
+    <!-- CABECERA COMÚN -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CE</span>
+        <span class="brand-title">Conecta Empleo</span>
+      </div>
+
+      <!-- Menú hamburguesa / selector de segmento -->
+      <div class="segment-menu-wrapper">
+        <button
+          type="button"
+          id="btn-segment-menu"
+          class="icon-btn"
+          aria-expanded="false"
+          aria-controls="segment-dropdown"
+          aria-label="Cambiar segmento de usuario"
+          title="Cambiar vista de segmento"
+        >
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav
+          id="segment-dropdown"
+          class="segment-dropdown"
+          aria-label="Selector de segmento"
+          hidden
+        >
+          <p class="dropdown-label">Seleccionar vista de segmento:</p>
+          <button type="button" class="segment-option active" data-target="screen-1">
+            1. Estudiantes y Egresados
+          </button>
+          <button type="button" class="segment-option" data-target="screen-2">
+            2. Profesionales con Experiencia
+          </button>
+          <button type="button" class="segment-option" data-target="screen-3">
+            3. Empresas y Reclutadores
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- BARRA TRANSVERSAL DE ACCESIBILIDAD -->
+    <section class="a11y-toolbar" aria-label="Herramientas de accesibilidad">
+      <button type="button" id="btn-text-size" class="a11y-btn" aria-pressed="false">
+        <span aria-hidden="true">A+</span> Texto
+      </button>
+      <span class="a11y-divider" aria-hidden="true">|</span>
+      <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false">
+        <span aria-hidden="true">◐</span> Contraste
+      </button>
+      <span class="a11y-divider" aria-hidden="true">|</span>
+      <button type="button" id="btn-voice" class="a11y-btn" aria-pressed="false">
+        <span aria-hidden="true">🎙️</span> Voz
+      </button>
+    </section>
+
+    <!-- INDICADOR DE SEGMENTO ACTIVO (Visibilidad del estado) -->
+    <div class="segment-banner" role="status">
+      <span id="current-segment-label">Vista: Estudiantes y recién egresados</span>
+      <div class="quick-pills" role="group" aria-label="Cambio rápido de pantalla">
+        <button type="button" class="pill-switch active" data-target="screen-1">P1</button>
+        <button type="button" class="pill-switch" data-target="screen-2">P2</button>
+        <button type="button" class="pill-switch" data-target="screen-3">P3</button>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="app-content">
+      <!-- =========================================================
+           PANTALLA 1: ESTUDIANTES UNIVERSITARIOS Y RECIÉN EGRESADOS
+           ========================================================= -->
+      <section id="screen-1" class="screen-view active" aria-labelledby="s1-heading">
+        <h1 id="s1-heading" class="sr-only">Portal para Estudiantes y Recién Egresados</h1>
+
+        <!-- Buscador -->
+        <div class="search-box">
+          <label for="search-s1" class="sr-only">Búsqueda, prácticas o trainee</label>
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-s1"
+            class="search-input"
+            placeholder="Búsqueda, prácticas o trainee"
+          />
+        </div>
+
+        <!-- Chips interactivos de clasificación múltiple -->
+        <div class="chips-row" role="group" aria-label="Filtros rápidos de búsqueda">
+          <button type="button" class="filter-chip active" aria-pressed="true" data-filter="Sin exp.">
+            Sin exp.
+          </button>
+          <button type="button" class="filter-chip active" aria-pressed="true" data-filter="Híbrido">
+            Híbrido
+          </button>
+          <button type="button" class="filter-chip active" aria-pressed="true" data-filter="Sistemas">
+            Sistemas
+          </button>
+        </div>
+
+        <!-- Tarjeta Recomendador IA explicable -->
+        <article id="ai-card-s1" class="card card-ai" aria-labelledby="ai-card-title">
+          <div class="card-badge-row">
+            <span class="badge-ai" id="ai-card-title">Recomendador IA</span>
+            <button
+              type="button"
+              id="btn-save-s1"
+              class="btn-bookmark"
+              aria-pressed="false"
+              aria-label="Guardar oferta Practicante Empresa Palermo"
+            >
+              🔖 Guardar
+            </button>
+          </div>
+
+          <h2 class="job-title">Practicante Empresa Palermo</h2>
+
+          <div class="job-meta">
+            <span>📍 Híbrido</span>
+            <span>💰 S/. 2 300</span>
+          </div>
+
+          <!-- Explicabilidad de IA -->
+          <div class="ai-explain-box" id="ai-explain-s1">
+            <p class="ai-reason">
+              <span aria-hidden="true">ⓘ</span>
+              <span id="ai-reason-text">Sugerido por tu carrera y modalidad</span>
+            </p>
+            <div class="ai-controls">
+              <button type="button" id="btn-edit-ai-s1" class="link-action">Editar</button>
+              <span aria-hidden="true">|</span>
+              <button type="button" id="btn-discard-ai-s1" class="link-action danger">Descartar</button>
+            </div>
+          </div>
+
+          <!-- Panel desplegable de control del usuario para editar criterios IA -->
+          <div id="ai-editor-s1" class="ai-editor-panel" hidden>
+            <label for="select-criterio-s1" class="editor-label">Ajustar criterio de recomendación:</label>
+            <select id="select-criterio-s1" class="editor-select">
+              <option value="Sugerido por tu carrera y modalidad">Carrera (Sistemas) + Híbrido</option>
+              <option value="Sugerido por nivel sin experiencia y horario flexible">Sin experiencia + Horario flexible</option>
+              <option value="Sugerido por ruta de desarrollo Frontend">Ruta de aprendizaje Frontend</option>
+            </select>
+            <button type="button" id="btn-apply-ai-s1" class="btn-secondary-sm">Aplicar criterio</button>
+          </div>
+
+          <!-- CTA Principal 10% Acento con prevención de doble envío -->
+          <button type="button" id="btn-apply-s1" class="btn-cta">
+            POSTULAR CON 1 CLIC
+          </button>
+        </article>
+
+        <!-- Mensaje si se descarta la recomendación (Dejar al usuario mandar) -->
+        <div id="ai-discarded-msg" class="card empty-state" hidden>
+          <p>Recomendación descartada según tus preferencias.</p>
+          <button type="button" id="btn-restore-ai-s1" class="btn-secondary-sm">
+            Mostrar otra sugerencia
+          </button>
+        </div>
+
+        <!-- Bloque Estado de última postulación -->
+        <section class="status-card" aria-labelledby="last-app-title">
+          <h2 id="last-app-title" class="status-heading">ESTADO DE ÚLTIMA POSTULACIÓN</h2>
+          <p id="last-app-text" class="status-detail">
+            <span class="check-icon" aria-hidden="true">☑</span>
+            CV enviado a DataCorp <strong>(En rev.)</strong>
+          </p>
+        </section>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 2: PROFESIONALES CON EXPERIENCIA BUSCANDO CRECIMIENTO
+           ========================================================= -->
+      <section id="screen-2" class="screen-view" aria-labelledby="s2-heading" hidden>
+        <h1 id="s2-heading" class="section-title">Comparador de ofertas</h1>
+
+        <!-- Oferta A -->
+        <article class="card offer-card offer-valid" aria-labelledby="offer-a-title">
+          <h2 id="offer-a-title" class="job-title">Oferta A: Líder de proyectos TI</h2>
+          <p class="job-meta-line"><strong>S/. 6 800</strong> | Híbrido</p>
+          <p class="job-benefits">Beneficios: EPS + Línea general</p>
+          <p class="req-status req-ok">
+            <span aria-hidden="true">✓</span> Cumples 4/4 req. obligatorios
+          </p>
+          <button type="button" id="btn-apply-s2-a" class="btn-cta">
+            Postular rápido (1 clic)
+          </button>
+        </article>
+
+        <!-- Oferta B -->
+        <article class="card offer-card offer-warning" aria-labelledby="offer-b-title">
+          <h2 id="offer-b-title" class="job-title">Oferta B: Arquitecto soluciones</h2>
+          <p class="job-meta-line"><strong>S/. 7 500</strong> | Presencial</p>
+          <p class="req-status req-warn">
+            <span aria-hidden="true">⚠️</span> Falta 1 req.: certificado Cloud
+          </p>
+          <details class="progressive-details">
+            <summary>Ver detalles de brecha y beneficios</summary>
+            <p class="details-body">
+              Requiere certificación AWS Solutions Architect o Azure Administrator vigente. Incluye bono anual y seguro oncológico.
+            </p>
+          </details>
+        </article>
+
+        <!-- Control de privacidad y procesos -->
+        <section class="privacy-section" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading" class="section-title">Control de privacidad y procesos</h2>
+
+          <div class="checklist-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-share-cv" checked />
+              <span>Compartir CV y experiencia</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-hide-salary" />
+              <span>Ocultar dirección y salario</span>
+            </label>
+
+            <div class="process-status-row" role="status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>FinTech Perú: <strong>Entrevista lista</strong></span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 3: EMPRESAS Y RECLUTADORES QUE BUSCAN TALENTO
+           ========================================================= -->
+      <section id="screen-3" class="screen-view" aria-labelledby="s3-heading" hidden>
+        <h1 id="s3-heading" class="section-title">Publicar vacante</h1>
+
+        <!-- Campo de puesto -->
+        <div class="form-group">
+          <label for="input-job-role" class="sr-only">Puesto a publicar</label>
+          <input
+            type="text"
+            id="input-job-role"
+            class="pill-input"
+            value="Puesto: Desarrollo Frontend Jr."
+          />
+        </div>
+
+        <!-- Bloque IA detectó tecnicismo -->
+        <article class="card card-ai" aria-labelledby="ai-jargon-title">
+          <h2 id="ai-jargon-title" class="ai-alert-title">IA detectó tecnicismo</h2>
+          <p id="jargon-preview-text" class="jargon-text">
+            Agile / CI-CD: Traducción lista
+          </p>
+          <p id="jargon-translated-box" class="translated-box" hidden>
+            <strong>Lenguaje claro aplicado:</strong> "Trabajo colaborativo por entregas cortas y publicación automática de código."
+          </p>
+          <button type="button" id="btn-clear-language" class="btn-secondary-pill">
+            Aplicar lenguaje claro
+          </button>
+        </article>
+
+        <!-- Sección Candidatos afines y filtro transparente -->
+        <section class="candidates-section" aria-labelledby="candidates-heading">
+          <h2 id="candidates-heading" class="section-title">
+            Candidatos afines y filtro transparente
+          </h2>
+
+          <article class="card candidate-card">
+            <div class="candidate-header">
+              <h3 class="candidate-name">Ana M. <span class="affinity-badge">92% Afinidad</span></h3>
+              <p class="candidate-verified">(Habilidades verificadas)</p>
+            </div>
+            <p id="candidate-skills-detail" class="candidate-skills">
+              Cumple: HTML5, CSS3, JavaScript, Git (Requisitos indispensables)
+            </p>
+          </article>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-mandatory-only" checked />
+            <span>Mostrar solo requisitos indispensables</span>
+          </label>
+
+          <button type="button" id="btn-send-feedback" class="btn-cta">
+            Enviar feedback de estado
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         BARRAS DE NAVEGACIÓN INFERIORES ESPECÍFICAS POR SEGMENTO
+         ========================================================= -->
+    <!-- Navegación Inferior Pantalla 1 -->
+    <nav id="nav-screen-1" class="bottom-nav" aria-label="Navegación principal estudiantes">
+      <button type="button" class="nav-item active" data-nav="Explorar" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Explorar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Ruta">
+        <span class="nav-icon" aria-hidden="true">🎯</span>
+        <span class="nav-label">Ruta</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Guardados">
+        <span class="nav-icon" aria-hidden="true">🔖</span>
+        <span class="nav-label" id="saved-counter-label">(3)</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Yo">
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span class="nav-label">Yo</span>
+      </button>
+    </nav>
+
+    <!-- Navegación Inferior Pantalla 2 -->
+    <nav id="nav-screen-2" class="bottom-nav" aria-label="Navegación principal profesionales" hidden>
+      <button type="button" class="nav-item" data-nav="Vacantes">
+        <span class="nav-icon" aria-hidden="true">💼</span>
+        <span class="nav-label">Vacantes</span>
+      </button>
+      <button type="button" class="nav-item active" data-nav="Comparar" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">⚖️</span>
+        <span class="nav-label">Comparar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Datos">
+        <span class="nav-icon" aria-hidden="true">🛡️</span>
+        <span class="nav-label">Datos</span>
+      </button>
+    </nav>
+
+    <!-- Navegación Inferior Pantalla 3 -->
+    <nav id="nav-screen-3" class="bottom-nav" aria-label="Navegación principal reclutadores" hidden>
+      <button type="button" class="nav-item active" data-nav="Publicar" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">📄</span>
+        <span class="nav-label">Publicar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Candidatos">
+        <span class="nav-icon" aria-hidden="true">👥</span>
+        <span class="nav-label">Candidatos</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Mensajes">
+        <span class="nav-icon" aria-hidden="true">✉️</span>
+        <span class="nav-label">Mensajes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast de retroalimentación inmediata (Visibilidad del estado del sistema) -->
+  <div id="toast-feedback" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
